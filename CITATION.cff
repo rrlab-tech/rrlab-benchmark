@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Rui
+    given-names: Rodney
+    orcid: "https://orcid.org/0009-0004-3898-4655"
+title: "RRLab-Benchmark: Multi-dimensional LLM capability evaluation benchmark"
+version: 1.0.0
+date-released: "2026-08-04"
+license: Apache-2.0
+url: "https://github.com/rrlab-tech/rrlab-benchmark"
+abstract: "Multi-dimensional LLM capability evaluation benchmark for Chinese AI scenarios: 89 questions across 13 dimensions of model capability."
