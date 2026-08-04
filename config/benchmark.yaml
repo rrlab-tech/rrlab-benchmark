@@ -1,0 +1,45 @@
+# RRLab Benchmark V2 — 评测配置
+
+# ─── 评测参数 ───
+benchmark:
+  version: "2.0"
+  runs_per_test: 3              # 每题运行次数，取中位数
+  temperature: 0.0              # 强制温度（确保可复现）
+  timeout_seconds: 360          # 单次 LLM 调用超时（思考模型需要 3-5 分钟）
+  rate_limit_delay: 2.0         # 两次请求之间的间隔（秒）；免费模型建议 5-10
+
+# ─── 维度配置 ───
+dimensions:
+  - coding
+  - math_reasoning
+  - logic
+  - instruction_following
+  - long_context
+  - agent_tool_use
+  - chinese_writing
+  - scientific_writing
+  - reasoning
+  - knowledge_tech
+  - knowledge_business
+  - knowledge_legal
+  - knowledge_medical
+  # 第 2 阶段新增:
+  # - english
+
+# ─── Judge 模型 ───
+judge:
+  primary: "deepseek/deepseek-chat"     # 主裁判（rubric 题）；Opus 4.6 via OpenRouter 存在评分不一致，已替换
+  judge_timeout: 120                       # judge 调用超时（秒）
+  # 第 2 阶段：多裁判投票
+  # secondary: "qwen/qwen-plus"
+  # tertiary: "zhipu/glm-4-air"
+
+# ─── 存储 ───
+storage:
+  db_path: "data/benchmark.db"
+  reports_dir: "data/reports"
+
+# ─── 快速模式 ───
+quick_mode:
+  tests_per_dimension: 5        # 快速模式每维度只跑前 5 题
+  runs_per_test: 1              # 快速模式只跑 1 次

@@ -1,0 +1,824 @@
+# RRLab Benchmark V2 — Provider 配置
+#
+# 使用方式：
+#   1. 复制此文件为 providers.local.yaml（不入 git）
+#   2. 填入对应 Provider 的 API Key
+#   3. 将需要评测的 Provider 设为 enabled: true
+#
+# 最后更新：2026-04-27
+# 已配置 Provider：deepseek / qwen / kimi / zhipu / minimax / baichuan
+#               / doubao / hunyuan / stepfun / openai / anthropic / google
+
+# ─── Provider 配置 ───
+providers:
+
+  # ── 国内 Provider ────────────────────────────────────────────
+
+  deepseek:
+    enabled: false
+    api_key: ""  # 在 providers.local.yaml 中配置（不入 git）
+    base_url: "https://api.deepseek.com/v1"
+    models:
+      - id: "deepseek-chat"
+        display_name: "DeepSeek V3"
+        cost_input_per_m: 2.0
+        cost_output_per_m: 3.0
+        max_context_k: 128
+      - id: "deepseek-reasoner"
+        display_name: "DeepSeek R1"
+        cost_input_per_m: 2.0
+        cost_output_per_m: 3.0
+        max_context_k: 128
+      - id: "deepseek-v4-pro"
+        display_name: "DeepSeek V4 Pro"
+        cost_input_per_m: 12.0
+        cost_output_per_m: 24.0
+        max_context_k: 1000            # 1M 上下文；2026-04-24 发布，LiveCodeBench 93.5%
+      - id: "deepseek-v4-flash"
+        display_name: "DeepSeek V4 Flash"
+        cost_input_per_m: 1.0
+        cost_output_per_m: 2.0
+        max_context_k: 1000            # 1M 上下文；284B/13B 激活，极致性价比
+
+  qwen:
+    enabled: false
+    api_key: ""
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    models:
+      - id: "qwen-max"
+        display_name: "通义千问 Max"
+        cost_input_per_m: 6.0
+        cost_output_per_m: 24.0
+        max_context_k: 128
+      - id: "qwen-plus"
+        display_name: "通义千问 Plus"
+        cost_input_per_m: 0.8
+        cost_output_per_m: 2.0
+        max_context_k: 128
+      - id: "qwen-turbo"
+        display_name: "通义千问 Turbo"
+        cost_input_per_m: 0.3
+        cost_output_per_m: 0.6
+        max_context_k: 128
+      - id: "qwen-long"
+        display_name: "通义千问 Long"
+        cost_input_per_m: 0.5
+        cost_output_per_m: 2.0
+        max_context_k: 1000
+      - id: "qwen-coder-plus"
+        display_name: "通义千问 Coder"
+        cost_input_per_m: 3.5
+        cost_output_per_m: 7.0
+        max_context_k: 128
+
+  kimi:
+    enabled: false
+    api_key: ""
+    base_url: "https://api.moonshot.cn/v1"
+    models:
+      - id: "kimi-k2.6"
+        display_name: "Kimi K2.6"
+        cost_input_per_m: 6.5
+        cost_output_per_m: 27.0
+        max_context_k: 262
+        fixed_temperature: 1.0     # Kimi 全系列要求固定温度；2026-04-20 发布，SWE-Bench Pro 58.6%（开源第一）
+      - id: "kimi-k2.5"
+        display_name: "Kimi K2.5"
+        cost_input_per_m: 4.0
+        cost_output_per_m: 21.0
+        max_context_k: 128
+        fixed_temperature: 1.0     # Kimi 全系列要求固定温度
+      - id: "kimi-k2-0905-preview"
+        display_name: "Kimi K2 (0905)"
+        cost_input_per_m: 4.0
+        cost_output_per_m: 16.0
+        max_context_k: 256
+        fixed_temperature: 1.0
+      - id: "kimi-k2-thinking"
+        display_name: "Kimi K2 Thinking"
+        cost_input_per_m: 4.0
+        cost_output_per_m: 16.0
+        max_context_k: 256
+        fixed_temperature: 1.0
+      - id: "kimi-k2-turbo-preview"
+        display_name: "Kimi K2 Turbo"
+        cost_input_per_m: 8.0
+        cost_output_per_m: 58.0    # ⚠️ 输出价格较高，测试前注意成本
+        max_context_k: 256
+        fixed_temperature: 1.0
+      - id: "kimi-k2-thinking-turbo"
+        display_name: "Kimi K2 Thinking Turbo"
+        cost_input_per_m: 8.0
+        cost_output_per_m: 58.0    # ⚠️ 输出价格较高，测试前注意成本
+        max_context_k: 256
+        fixed_temperature: 1.0
+      - id: "kimi-k2-0711-preview"
+        display_name: "Kimi K2 (0711)"
+        cost_input_per_m: 4.0
+        cost_output_per_m: 16.0
+        max_context_k: 128
+        fixed_temperature: 1.0
+
+  zhipu:
+    enabled: false
+    api_key: ""
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    models:
+      - id: "glm-5"
+        display_name: "智谱 GLM-5"
+        cost_input_per_m: 6.0      # 更新自 ¥4（2026-03-11）
+        cost_output_per_m: 22.0   # 更新自 ¥18（2026-03-11）
+        max_context_k: 128
+      # glm-4.7-flash 已移除：API 调用持续失败，模型疑似不可用（2026-03-13）
+      - id: "glm-4-flash"
+        display_name: "智谱 GLM-4 Flash"
+        cost_input_per_m: 0.0
+        cost_output_per_m: 0.0     # 免费
+        max_context_k: 128
+      - id: "glm-4-air"
+        display_name: "智谱 GLM-4 Air"
+        cost_input_per_m: 0.5
+        cost_output_per_m: 0.5
+        max_context_k: 128
+
+  minimax:
+    enabled: false
+    api_key: ""
+    base_url: "https://api.minimaxi.com/v1"
+    models:
+      - id: "MiniMax-M2.5"
+        display_name: "MiniMax M2.5"
+        cost_input_per_m: 2.1
+        cost_output_per_m: 8.4
+        max_context_k: 200
+      - id: "MiniMax-M2.7"
+        display_name: "MiniMax M2.7"
+        cost_input_per_m: 2.1
+        cost_output_per_m: 8.4
+        max_context_k: 200
+      - id: "MiniMax-M2.1"
+        display_name: "MiniMax M2.1"
+        cost_input_per_m: 2.1
+        cost_output_per_m: 8.4
+        max_context_k: 200
+
+  baichuan:
+    enabled: false
+    api_key: ""  # 在 providers.local.yaml 中配置（不入 git）
+    base_url: "https://api.baichuan-ai.com/v1"
+    models:
+      # M3-Plus 为纯医学模型，通用 benchmark 无意义，单独测试
+      # - id: "Baichuan-M3-Plus"          # 输入 0.005/千t, 输出 0.009/千t + 医疗搜索 0.03元/次
+      #   display_name: "百川 M3-Plus 医疗"
+      #   cost_input_per_m: 5.0
+      #   cost_output_per_m: 9.0
+      #   max_context_k: 32
+      # --- 以下已跑过，注释掉避免重复 ---
+      # - id: "Baichuan-M3"              # 已跑: 87.6/100 | 输入 0.01/千t, 输出 0.03/千t
+      #   display_name: "百川 M3 医疗"
+      #   cost_input_per_m: 10.0
+      #   cost_output_per_m: 30.0
+      #   max_context_k: 10
+      # - id: "Baichuan4-Air"            # 已跑: 92.5/100 | 0.00098/千t
+      #   display_name: "百川4 Air"
+      #   cost_input_per_m: 0.98
+      #   cost_output_per_m: 0.98
+      #   max_context_k: 32
+      # --- 以下为待测模型 ---
+      - id: "Baichuan-M2"
+        display_name: "百川 M2 医疗"
+        cost_input_per_m: 2.0           # 0.002/千t
+        cost_output_per_m: 20.0         # 0.02/千t
+        max_context_k: 10
+      - id: "Baichuan4"
+        display_name: "百川4"
+        cost_input_per_m: 100.0         # 0.1/千t
+        cost_output_per_m: 100.0
+        max_context_k: 32
+      - id: "Baichuan3-Turbo"
+        display_name: "百川3 Turbo"
+        cost_input_per_m: 12.0          # 0.012/千t
+        cost_output_per_m: 12.0
+        max_context_k: 32
+      - id: "Baichuan3-Turbo-128k"
+        display_name: "百川3 Turbo 128K"
+        cost_input_per_m: 24.0          # 0.024/千t
+        cost_output_per_m: 24.0
+        max_context_k: 128
+      - id: "Baichuan2-Turbo"
+        display_name: "百川2 Turbo"
+        cost_input_per_m: 8.0           # 0.008/千t
+        cost_output_per_m: 8.0
+        max_context_k: 8
+
+  doubao:
+    enabled: false
+    api_key: ""
+    base_url: "https://ark.volces.com/api/v3/"
+    models:
+      - id: "doubao-pro-128k"
+        display_name: "豆包 Pro 128K"
+        cost_input_per_m: 0.8
+        cost_output_per_m: 2.0
+        max_context_k: 128
+      - id: "doubao-pro-32k"
+        display_name: "豆包 Pro 32K"
+        cost_input_per_m: 0.8
+        cost_output_per_m: 2.0
+        max_context_k: 32
+      - id: "doubao-lite-32k"
+        display_name: "豆包 Lite 32K"
+        cost_input_per_m: 0.3
+        cost_output_per_m: 0.6
+        max_context_k: 32
+
+  hunyuan:
+    enabled: false
+    api_key: ""
+    base_url: "https://api.hunyuan.cloud.tencent.com/v1"
+    models:
+      - id: "hunyuan-turbos-latest"
+        display_name: "混元 Turbo-S"
+        cost_input_per_m: 0.8
+        cost_output_per_m: 2.0
+        max_context_k: 256
+      - id: "hunyuan-t1-latest"
+        display_name: "混元 T1（推理）"
+        cost_input_per_m: 20.0
+        cost_output_per_m: 60.0
+        max_context_k: 128
+
+  stepfun:
+    enabled: false
+    api_key: ""
+    base_url: "https://api.stepfun.com/v1"
+    models:
+      - id: "step-2-mini"
+        display_name: "阶跃 Step-2 Mini"
+        cost_input_per_m: 1.0
+        cost_output_per_m: 2.0
+        max_context_k: 128
+
+  # ── 国际 Provider ────────────────────────────────────────────
+
+  openai:
+    enabled: false
+    api_key: ""
+    base_url: ""    # LiteLLM 内置，无需填写
+    models:
+      - id: "gpt-4o"
+        display_name: "GPT-4o"
+        cost_input_per_m: 18.1          # $2.5/M × 7.25
+        cost_output_per_m: 72.5         # $10/M × 7.25
+        max_context_k: 128
+      - id: "gpt-4o-mini"
+        display_name: "GPT-4o Mini"
+        cost_input_per_m: 1.1           # $0.15/M × 7.25
+        cost_output_per_m: 4.4          # $0.6/M × 7.25
+        max_context_k: 128
+      - id: "o3-mini"
+        display_name: "OpenAI o3-mini"
+        cost_input_per_m: 8.0           # ⚠️ 估算价格，启用前请核实
+        cost_output_per_m: 32.0         # ⚠️ 估算价格，启用前请核实
+        max_context_k: 200
+
+  anthropic:
+    enabled: false
+    api_key: ""
+    base_url: ""    # LiteLLM 内置，无需填写
+    models:
+      - id: "claude-opus-4-6"
+        display_name: "Claude Opus 4.6"
+        cost_input_per_m: 108.75        # $15/M × 7.25
+        cost_output_per_m: 543.75       # $75/M × 7.25
+        max_context_k: 200
+      - id: "claude-sonnet-4-6"
+        display_name: "Claude Sonnet 4.6"
+        cost_input_per_m: 21.75         # $3/M × 7.25
+        cost_output_per_m: 108.75       # $15/M × 7.25
+        max_context_k: 200
+
+  google:
+    enabled: false
+    api_key: ""
+    base_url: ""    # LiteLLM 内置，无需填写
+    models:
+      - id: "gemini-3.1-pro-preview"
+        display_name: "Gemini 3.1 Pro"
+        cost_input_per_m: 14.5          # $2.0/M × 7.25
+        cost_output_per_m: 130.5        # $18.0/M × 7.25
+        max_context_k: 1000
+      - id: "gemini-3.1-flash-lite-preview"
+        display_name: "Gemini 3.1 Flash-Lite"
+        cost_input_per_m: 1.8           # $0.25/M × 7.25
+        cost_output_per_m: 10.9         # $1.50/M × 7.25
+        max_context_k: 1000
+      - id: "gemini-2.5-flash"
+        display_name: "Gemini 2.5 Flash"
+        cost_input_per_m: 2.2           # $0.30/M × 7.25
+        cost_output_per_m: 18.1         # $2.50/M × 7.25
+        max_context_k: 1000
+      - id: "gemini-1.5-flash"
+        display_name: "Gemini 1.5 Flash"
+        cost_input_per_m: 0.0
+        cost_output_per_m: 0.0          # 免费（有限额）
+        max_context_k: 1000
+
+  # ── OpenRouter 接入层（闭源模型，按厂牌独立 Key）─────────────────
+  # base_url 统一为 https://openrouter.ai/api/v1
+  # model id 格式：{vendor}/{model}，LiteLLM 调用串 = openrouter/{vendor}/{model}
+  # 价格单位：¥/M tokens（汇率 $1 = ¥7.25）
+  # 最后更新：2026-04-14
+
+  openrouter_openai:
+    enabled: false
+    api_key: ""     # OpenRouter Key #1（专用于 OpenAI 系列）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "openai/gpt-oss-20b"
+        display_name: "GPT-OSS 20B (免费)"
+        cost_input_per_m: 0.0           # 免费
+        cost_output_per_m: 0.0
+        max_context_k: 131
+      - id: "openai/gpt-oss-120b"
+        display_name: "GPT-OSS 120B (免费)"
+        cost_input_per_m: 0.0           # 免费
+        cost_output_per_m: 0.0
+        max_context_k: 131
+      - id: "openai/gpt-5-nano"
+        display_name: "GPT-5 Nano"
+        cost_input_per_m: 0.36          # $0.05/M × 7.25
+        cost_output_per_m: 2.90         # $0.40/M × 7.25
+        max_context_k: 400
+      - id: "openai/gpt-4.1-nano"
+        display_name: "GPT-4.1 Nano"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 2.90         # $0.40/M × 7.25
+        max_context_k: 1000
+      - id: "openai/gpt-4o-mini"
+        display_name: "GPT-4o Mini"
+        cost_input_per_m: 1.09          # $0.15/M × 7.25
+        cost_output_per_m: 4.35         # $0.60/M × 7.25
+        max_context_k: 128
+      - id: "openai/gpt-5.4-nano"
+        display_name: "GPT-5.4 Nano"
+        cost_input_per_m: 1.45          # $0.20/M × 7.25
+        cost_output_per_m: 9.06         # $1.25/M × 7.25
+        max_context_k: 400
+      - id: "openai/gpt-5-mini"
+        display_name: "GPT-5 Mini"
+        cost_input_per_m: 1.81          # $0.25/M × 7.25
+        cost_output_per_m: 14.50        # $2.00/M × 7.25
+        max_context_k: 400
+      - id: "openai/gpt-4.1-mini"
+        display_name: "GPT-4.1 Mini"
+        cost_input_per_m: 2.90          # $0.40/M × 7.25
+        cost_output_per_m: 11.60        # $1.60/M × 7.25
+        max_context_k: 1000
+      - id: "openai/gpt-5.4-mini"
+        display_name: "GPT-5.4 Mini"
+        cost_input_per_m: 5.44          # $0.75/M × 7.25
+        cost_output_per_m: 32.63        # $4.50/M × 7.25
+        max_context_k: 400
+      - id: "openai/o4-mini"
+        display_name: "OpenAI o4-mini"
+        cost_input_per_m: 7.98          # $1.10/M × 7.25
+        cost_output_per_m: 31.90        # $4.40/M × 7.25
+        max_context_k: 200
+      - id: "openai/o3-mini"
+        display_name: "OpenAI o3-mini"
+        cost_input_per_m: 7.98          # $1.10/M × 7.25
+        cost_output_per_m: 31.90        # $4.40/M × 7.25
+        max_context_k: 200
+      - id: "openai/gpt-5"
+        display_name: "GPT-5"
+        cost_input_per_m: 9.06          # $1.25/M × 7.25
+        cost_output_per_m: 72.50        # $10.00/M × 7.25
+        max_context_k: 400
+      - id: "openai/gpt-4.1"
+        display_name: "GPT-4.1"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 58.00        # $8.00/M × 7.25
+        max_context_k: 1000
+      - id: "openai/o3"
+        display_name: "OpenAI o3"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 58.00        # $8.00/M × 7.25
+        max_context_k: 200
+      - id: "openai/gpt-4o"
+        display_name: "GPT-4o"
+        cost_input_per_m: 18.13         # $2.50/M × 7.25
+        cost_output_per_m: 72.50        # $10.00/M × 7.25
+        max_context_k: 128
+      - id: "openai/gpt-5.4"
+        display_name: "GPT-5.4"
+        cost_input_per_m: 18.13         # $2.50/M × 7.25
+        cost_output_per_m: 108.75       # $15.00/M × 7.25
+        max_context_k: 1050
+      - id: "openai/gpt-5.5"
+        display_name: "GPT-5.5"
+        cost_input_per_m: 36.25         # $5/M × 7.25
+        cost_output_per_m: 217.5        # $30/M × 7.25；2026-04-23 发布，Terminal-Bench 82.7%
+        max_context_k: 1000
+      - id: "openai/gpt-5-pro"
+        display_name: "GPT-5 Pro"
+        cost_input_per_m: 108.75        # $15.00/M × 7.25
+        cost_output_per_m: 870.00       # $120.00/M × 7.25
+        max_context_k: 400
+      - id: "openai/o1"
+        display_name: "OpenAI o1"
+        cost_input_per_m: 108.75        # $15.00/M × 7.25
+        cost_output_per_m: 435.00       # $60.00/M × 7.25
+        max_context_k: 200
+      - id: "openai/gpt-5.4-pro"
+        display_name: "GPT-5.4 Pro"
+        cost_input_per_m: 217.50        # $30.00/M × 7.25
+        cost_output_per_m: 1305.00      # $180.00/M × 7.25
+        max_context_k: 1050
+      - id: "openai/o1-pro"
+        display_name: "OpenAI o1-pro"
+        cost_input_per_m: 1087.50       # $150.00/M × 7.25
+        cost_output_per_m: 4350.00      # $600.00/M × 7.25
+        max_context_k: 200
+
+  openrouter_google:
+    enabled: false
+    api_key: ""     # OpenRouter Key #2（专用于 Google 系列）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "google/gemini-2.0-flash-lite-001"
+        display_name: "Gemini 2.0 Flash-Lite"
+        cost_input_per_m: 0.54          # $0.075/M × 7.25
+        cost_output_per_m: 2.18         # $0.30/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-2.0-flash-001"
+        display_name: "Gemini 2.0 Flash"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 2.90         # $0.40/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-2.5-flash-lite"
+        display_name: "Gemini 2.5 Flash-Lite"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 2.90         # $0.40/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-2.5-flash"
+        display_name: "Gemini 2.5 Flash"
+        cost_input_per_m: 2.18          # $0.30/M × 7.25
+        cost_output_per_m: 18.13        # $2.50/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-3-flash-preview"
+        display_name: "Gemini 3 Flash Preview"
+        cost_input_per_m: 3.63          # $0.50/M × 7.25
+        cost_output_per_m: 21.75        # $3.00/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-2.5-pro"
+        display_name: "Gemini 2.5 Pro"
+        cost_input_per_m: 9.06          # $1.25/M × 7.25
+        cost_output_per_m: 72.50        # $10.00/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-3-pro-preview"
+        display_name: "Gemini 3 Pro Preview"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 87.00        # $12.00/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-3.1-flash-lite-preview"
+        display_name: "Gemini 3.1 Flash-Lite Preview"
+        cost_input_per_m: 1.81          # $0.25/M × 7.25
+        cost_output_per_m: 10.88        # $1.50/M × 7.25
+        max_context_k: 1000
+      - id: "google/gemini-3.1-pro-preview"
+        display_name: "Gemini 3.1 Pro Preview"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 87.00        # $12.00/M × 7.25
+        max_context_k: 1000
+
+  openrouter_anthropic:
+    enabled: false
+    api_key: ""     # OpenRouter Key #3（专用于 Anthropic 系列）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "anthropic/claude-3-haiku"
+        display_name: "Claude 3 Haiku"
+        cost_input_per_m: 1.81          # $0.25/M × 7.25
+        cost_output_per_m: 9.06         # $1.25/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-3.5-haiku"
+        display_name: "Claude 3.5 Haiku"
+        cost_input_per_m: 5.80          # $0.80/M × 7.25
+        cost_output_per_m: 29.00        # $4.00/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-haiku-4.5"
+        display_name: "Claude Haiku 4.5"
+        cost_input_per_m: 7.25          # $1.00/M × 7.25
+        cost_output_per_m: 36.25        # $5.00/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-sonnet-4"
+        display_name: "Claude Sonnet 4"
+        cost_input_per_m: 21.75         # $3.00/M × 7.25
+        cost_output_per_m: 108.75       # $15.00/M × 7.25
+        max_context_k: 1000
+      - id: "anthropic/claude-sonnet-4.5"
+        display_name: "Claude Sonnet 4.5"
+        cost_input_per_m: 36.25         # $5.00/M × 7.25
+        cost_output_per_m: 181.25       # $25.00/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-sonnet-4.6"
+        display_name: "Claude Sonnet 4.6"
+        cost_input_per_m: 21.75         # $3.00/M × 7.25
+        cost_output_per_m: 108.75       # $15.00/M × 7.25
+        max_context_k: 1000
+      - id: "anthropic/claude-opus-4"
+        display_name: "Claude Opus 4"
+        cost_input_per_m: 108.75        # $15.00/M × 7.25
+        cost_output_per_m: 543.75       # $75.00/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-opus-4.5"
+        display_name: "Claude Opus 4.5"
+        cost_input_per_m: 36.25         # $5.00/M × 7.25
+        cost_output_per_m: 181.25       # $25.00/M × 7.25
+        max_context_k: 200
+      - id: "anthropic/claude-opus-4.6"
+        display_name: "Claude Opus 4.6"
+        cost_input_per_m: 36.25         # $5.00/M × 7.25
+        cost_output_per_m: 181.25       # $25.00/M × 7.25
+        max_context_k: 1000
+      - id: "anthropic/claude-opus-4.7"
+        display_name: "Claude Opus 4.7"
+        cost_input_per_m: 36.25         # $5/M × 7.25
+        cost_output_per_m: 181.25       # $25/M × 7.25；2026-04-16 发布，SWE-bench Pro 64.3%
+        max_context_k: 1000
+
+  openrouter_xai:
+    enabled: false
+    api_key: ""     # OpenRouter Key #4（专用于 x-AI / Grok 系列）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "x-ai/grok-4.1-fast"
+        display_name: "Grok 4.1 Fast"
+        cost_input_per_m: 1.45          # $0.20/M × 7.25
+        cost_output_per_m: 3.63         # $0.50/M × 7.25
+        max_context_k: 2000
+      - id: "x-ai/grok-4-fast"
+        display_name: "Grok 4 Fast"
+        cost_input_per_m: 1.45          # $0.20/M × 7.25
+        cost_output_per_m: 3.63         # $0.50/M × 7.25
+        max_context_k: 2000
+      - id: "x-ai/grok-3-mini"
+        display_name: "Grok 3 Mini"
+        cost_input_per_m: 2.18          # $0.30/M × 7.25
+        cost_output_per_m: 3.63         # $0.50/M × 7.25
+        max_context_k: 131
+      - id: "x-ai/grok-4.20"
+        display_name: "Grok 4.20"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 43.50        # $6.00/M × 7.25
+        max_context_k: 2000
+      - id: "x-ai/grok-4"
+        display_name: "Grok 4"
+        cost_input_per_m: 21.75         # $3.00/M × 7.25
+        cost_output_per_m: 108.75       # $15.00/M × 7.25
+        max_context_k: 256
+      - id: "x-ai/grok-3"
+        display_name: "Grok 3"
+        cost_input_per_m: 21.75         # $3.00/M × 7.25
+        cost_output_per_m: 108.75       # $15.00/M × 7.25
+        max_context_k: 131
+
+  openrouter_mistral:
+    enabled: false
+    api_key: ""     # OpenRouter Key #5（专用于 Mistral 系列）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "mistralai/mistral-nemo"
+        display_name: "Mistral Nemo"
+        cost_input_per_m: 0.15          # $0.02/M × 7.25
+        cost_output_per_m: 0.29         # $0.04/M × 7.25
+        max_context_k: 131
+      - id: "mistralai/ministral-3b"
+        display_name: "Ministral 3 3B"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 0.73         # $0.10/M × 7.25
+        max_context_k: 128
+      - id: "mistralai/ministral-8b"
+        display_name: "Ministral 3 8B"
+        cost_input_per_m: 1.45          # $0.20/M × 7.25
+        cost_output_per_m: 1.45         # $0.20/M × 7.25
+        max_context_k: 128
+      - id: "mistralai/mistral-small-3.2-24b"
+        display_name: "Mistral Small 3.2 24B"
+        cost_input_per_m: 0.54          # $0.075/M × 7.25
+        cost_output_per_m: 1.45         # $0.20/M × 7.25
+        max_context_k: 128
+      - id: "mistralai/mistral-small-4"
+        display_name: "Mistral Small 4"
+        cost_input_per_m: 1.09          # $0.15/M × 7.25
+        cost_output_per_m: 4.35         # $0.60/M × 7.25
+        max_context_k: 262
+      - id: "mistralai/devstral-small"
+        display_name: "Devstral Small"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 2.18         # $0.30/M × 7.25
+        max_context_k: 131
+      - id: "mistralai/devstral-medium"
+        display_name: "Devstral Medium"
+        cost_input_per_m: 2.18          # $0.30/M × 7.25
+        cost_output_per_m: 6.53         # $0.90/M × 7.25
+        max_context_k: 256
+      - id: "mistralai/codestral-2508"
+        display_name: "Codestral 2508"
+        cost_input_per_m: 2.18          # $0.30/M × 7.25
+        cost_output_per_m: 6.53         # $0.90/M × 7.25
+        max_context_k: 256
+      - id: "mistralai/mistral-large-3"
+        display_name: "Mistral Large 3"
+        cost_input_per_m: 2.90          # $0.40/M × 7.25
+        cost_output_per_m: 14.50        # $2.00/M × 7.25
+        max_context_k: 131
+      - id: "mistralai/ministral-14b"
+        display_name: "Ministral 3 14B"
+        cost_input_per_m: 2.90          # $0.40/M × 7.25
+        cost_output_per_m: 14.50        # $2.00/M × 7.25
+        max_context_k: 262
+      - id: "mistralai/mistral-large-2512"
+        display_name: "Mistral Large 2512"
+        cost_input_per_m: 3.63          # $0.50/M × 7.25
+        cost_output_per_m: 10.88        # $1.50/M × 7.25
+        max_context_k: 262
+      - id: "mistralai/mistral-large"
+        display_name: "Mistral Large"
+        cost_input_per_m: 14.50         # $2.00/M × 7.25
+        cost_output_per_m: 43.50        # $6.00/M × 7.25
+        max_context_k: 128
+
+  openrouter_qwen:
+    enabled: false
+    api_key: ""     # OpenRouter Key #6（专用于 Qwen3 新系列，区别于直连 qwen）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "qwen/qwen3-coder"
+        display_name: "Qwen3 Coder 480B (免费)"
+        cost_input_per_m: 0.0           # 免费
+        cost_output_per_m: 0.0
+        max_context_k: 262
+      - id: "qwen/qwen3-next-80b-a3b-instruct"
+        display_name: "Qwen3 Next 80B (免费)"
+        cost_input_per_m: 0.0           # 免费
+        cost_output_per_m: 0.0
+        max_context_k: 256
+      - id: "qwen/qwen3-5-35b-a3b"
+        display_name: "Qwen3.5 35B-A3B"
+        cost_input_per_m: 0.36          # $0.05/M × 7.25
+        cost_output_per_m: 1.09         # $0.15/M × 7.25
+        max_context_k: 256
+      - id: "qwen/qwen3-235b-a22b-2507"
+        display_name: "Qwen3 235B A22B"
+        cost_input_per_m: 0.51          # $0.071/M × 7.25
+        cost_output_per_m: 0.73         # $0.10/M × 7.25
+        max_context_k: 262
+      - id: "qwen/qwen3-32b"
+        display_name: "Qwen3 32B"
+        cost_input_per_m: 0.58          # $0.08/M × 7.25
+        cost_output_per_m: 1.74         # $0.24/M × 7.25
+        max_context_k: 40
+      - id: "qwen/qwen3-5-plus"
+        display_name: "Qwen3.5 Plus"
+        cost_input_per_m: 0.47          # $0.065/M × 7.25
+        cost_output_per_m: 1.89         # $0.26/M × 7.25
+        max_context_k: 1000
+      - id: "qwen/qwen3-5-122b-a10b"
+        display_name: "Qwen3.5 122B-A10B"
+        cost_input_per_m: 1.41          # $0.195/M × 7.25
+        cost_output_per_m: 11.31        # $1.56/M × 7.25
+        max_context_k: 262
+      - id: "qwen/qwen3-5-397b-a17b"
+        display_name: "Qwen3.5 397B-A17B"
+        cost_input_per_m: 1.89          # $0.26/M × 7.25
+        cost_output_per_m: 11.31        # $1.56/M × 7.25
+        max_context_k: 1000
+
+  openrouter_deepseek:
+    enabled: false
+    api_key: ""     # OpenRouter Key #7（DeepSeek via OpenRouter，区别于直连 deepseek）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "deepseek/deepseek-chat-v3.1"
+        display_name: "DeepSeek V3.1"
+        cost_input_per_m: 1.09          # $0.15/M × 7.25
+        cost_output_per_m: 5.44         # $0.75/M × 7.25
+        max_context_k: 32
+      - id: "deepseek/deepseek-v3.2"
+        display_name: "DeepSeek V3.2"
+        cost_input_per_m: 1.89          # $0.26/M × 7.25
+        cost_output_per_m: 2.76         # $0.38/M × 7.25
+        max_context_k: 163
+      - id: "deepseek/deepseek-v4-pro"
+        display_name: "DeepSeek V4 Pro (OR)"
+        cost_input_per_m: 12.0          # 暂用官方价，待 OpenRouter 稳定后更新
+        cost_output_per_m: 24.0
+        max_context_k: 1000
+      - id: "deepseek/deepseek-v4-flash"
+        display_name: "DeepSeek V4 Flash (OR)"
+        cost_input_per_m: 1.0           # 暂用官方价
+        cost_output_per_m: 2.0
+        max_context_k: 1000
+      - id: "deepseek/deepseek-r1-0528"
+        display_name: "DeepSeek R1 (0528)"
+        cost_input_per_m: 3.63          # $0.50/M × 7.25
+        cost_output_per_m: 15.59        # $2.15/M × 7.25
+        max_context_k: 163
+      - id: "deepseek/deepseek-r1"
+        display_name: "DeepSeek R1"
+        cost_input_per_m: 5.08          # $0.70/M × 7.25
+        cost_output_per_m: 18.13        # $2.50/M × 7.25
+        max_context_k: 64
+
+  openrouter_minimax:
+    enabled: false
+    api_key: ""     # OpenRouter Key #8（MiniMax via OpenRouter，区别于直连 minimax）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "minimax/minimax-m2.5"
+        display_name: "MiniMax M2.5 (OR)"
+        cost_input_per_m: 0.87          # $0.12/M × 7.25
+        cost_output_per_m: 7.18         # $0.99/M × 7.25
+        max_context_k: 196
+      - id: "minimax/minimax-m2.7"
+        display_name: "MiniMax M2.7 (OR)"
+        cost_input_per_m: 2.18          # $0.30/M × 7.25
+        cost_output_per_m: 8.70         # $1.20/M × 7.25
+        max_context_k: 196
+      - id: "minimax/minimax-01"
+        display_name: "MiniMax-01 (OR)"
+        cost_input_per_m: 1.45          # $0.20/M × 7.25
+        cost_output_per_m: 7.98         # $1.10/M × 7.25
+        max_context_k: 1000
+      - id: "minimax/minimax-m1"
+        display_name: "MiniMax M1 (OR)"
+        cost_input_per_m: 2.90          # $0.40/M × 7.25
+        cost_output_per_m: 15.95        # $2.20/M × 7.25
+        max_context_k: 1000
+
+  openrouter_baidu:
+    enabled: false
+    api_key: ""     # OpenRouter Key #9（百度 ERNIE via OpenRouter）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "baidu/ernie-4.5-21b-a3b"
+        display_name: "ERNIE 4.5 21B"
+        cost_input_per_m: 0.51          # $0.07/M × 7.25
+        cost_output_per_m: 2.03         # $0.28/M × 7.25
+        max_context_k: 120
+      - id: "baidu/ernie-4.5-300b-a47b"
+        display_name: "ERNIE 4.5 300B"
+        cost_input_per_m: 2.03          # $0.28/M × 7.25
+        cost_output_per_m: 7.98         # $1.10/M × 7.25
+        max_context_k: 123
+
+  openrouter_bytedance:
+    enabled: false
+    api_key: ""     # OpenRouter Key #10（字节跳动 Seed via OpenRouter）
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "bytedance-seed/seed-1.6-flash"
+        display_name: "Seed 1.6 Flash"
+        cost_input_per_m: 0.54          # $0.075/M × 7.25
+        cost_output_per_m: 2.18         # $0.30/M × 7.25
+        max_context_k: 262
+      - id: "bytedance-seed/seed-2.0-mini"
+        display_name: "Seed 2.0 Mini"
+        cost_input_per_m: 0.73          # $0.10/M × 7.25
+        cost_output_per_m: 2.90         # $0.40/M × 7.25
+        max_context_k: 262
+      - id: "bytedance-seed/seed-1.6"
+        display_name: "Seed 1.6"
+        cost_input_per_m: 1.81          # $0.25/M × 7.25
+        cost_output_per_m: 14.50        # $2.00/M × 7.25
+        max_context_k: 262
+
+# ─── LiteLLM 路由前缀 ───
+# provider_id → litellm model string 前缀
+# 调用格式：{prefix}/{model_id}，例如 anthropic/claude-opus-4-6
+# openrouter_* 系列：openrouter/{vendor}/{model}，例如 openrouter/openai/gpt-4.1-nano
+litellm_prefixes:
+  openai: "openai"
+  deepseek: "deepseek"
+  qwen: "openai"
+  kimi: "openai"
+  zhipu: "openai"
+  minimax: "openai"
+  baichuan: "openai"
+  doubao: "openai"
+  hunyuan: "openai"
+  stepfun: "openai"
+  anthropic: "anthropic"
+  google: "gemini"
+  openrouter_openai: "openrouter"
+  openrouter_google: "openrouter"
+  openrouter_anthropic: "openrouter"
+  openrouter_xai: "openrouter"
+  openrouter_mistral: "openrouter"
+  openrouter_qwen: "openrouter"
+  openrouter_deepseek: "openrouter"
+  openrouter_minimax: "openrouter"
+  openrouter_baidu: "openrouter"
+  openrouter_bytedance: "openrouter"
